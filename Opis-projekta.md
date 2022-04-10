@@ -1,5 +1,32 @@
 Kada je potrebno kontrolisati rad LED kanala većih struja, recimo do 500mA, Ti TLC59213 je odlično rešenje. U pitanju je 8-bitni paralelni I/O strujni drajver sa darlington izlazima koji se mogu lečovati.
 
+```
+//  MSP430FR2311 paralelna komunikacija sa Ti TLC59213 LED 8 kanalnim drajverom
+//  sa darlington izlazima do 500mA po kanalu
+//  Implementirane funkcije:
+//  setLED (buffer, duration)
+//                   - buffer: 0b******** - pozicija bita pali jedan od 8 kanala
+//                   - duration: dužina trajanja sijanja LED kanala
+//
+//                  MSP430FR2311
+//                -----------------
+//            /|\|                 |
+//             | |                 |
+//             --|RST              |
+//               |         P1.0...7|-> Led kanal 0...7
+//               |             P2.0|-> CLK
+//               |             P2.2|-> ~CLR
+//          BTN->|P2.1             |
+//
+// OPIS: Klikom na prekidač BTN, MSP izlazi iz sleep moda i
+//           interapt rutinom menja šemu sijanja LED kanala
+//
+//
+//   magazinMehatronika @ eduIoT
+//   April 2020
+//******************************************************************************
+```
+
 Rešenje jeste standardno i lako i odlično je za prikaz paralelne komunikacije između mikrokontrolera i integralnog kola- drajvera u ovom slučaju.
 
 ![](https://www.magazinmehatronika.com/wp-content/uploads/2020/04/tlc59213sema.jpg)
