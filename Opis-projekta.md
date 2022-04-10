@@ -37,7 +37,7 @@ Za upravljanje radom TLC59213 potrebna su još dva signala. CLK i CLR. Ulaz CLK 
 
 Pinu 2 porta 2 dodeljen je signal CLR, koji gasi sve izlaze ukoliko mu je vrednost „0“, tj uključuje kolo TLC59213 ukoliko je njegova vrednost „1“. Port 2 je stoga definisan na svim pinovima kao izlazni port, sa standardnom vrednošću „1“.
 
-![](https://www.magazinmehatronika.com/wp-content/uploads/2020/04/tlc59213signali.png)
+![](https://www.magazinmehatronika.com/wp-content/uploads/2022/04/tlc59213signali.jpg)
 
 Da bi implementacija bila zanimljivija, mikrokontroler i u ovom primeru radi u lowPower režimu i pali se samo kada je potrebno promeniti stanje na diodnim kanalima. Da bi iz ovog režima izašao, koristi se standardno rešenje – interapt. Interapt rutina je vezana za prekidač koji je postavljen na Pinu 1 Porta 2, te je stoga samo ovaj pin definisan kao ulazni. Interapt rutina data je na kraju koda. Zbog ilustrativnosti, nakon klika prekidača, menja se šema sijanja LED kanala.
 
